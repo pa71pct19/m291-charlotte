@@ -1,7 +1,6 @@
 // Recherche + filtres de la page recherche : JavaScript natif, aucune bibliothèque.
 const formulaire = document.getElementById('filtres');
 const champ = document.getElementById('q');
-const cartes = document.querySelectorAll('.carte');
 const compteur = document.getElementById('compteur');
 const ingredients = formulaire.querySelectorAll('input[name="ing"]');
 const aucunIngredient = formulaire.querySelector('input[name="ing"][value="aucun"]');
@@ -34,45 +33,54 @@ const normaliser = (texte) => texte
   .replace(/[^a-z0-9]+/g, ' ')
   .trim();
 
-// Texte cherché dans chaque carte, calculé une seule fois : nom de la recette + aliments
-const textes = new Map();
-cartes.forEach((carte) => {
-  const nom = carte.querySelector('.carte__titre').textContent;
-  textes.set(carte, ' ' + normaliser(`${nom} ${carte.dataset.aliments}`));
-});
-
 // 4. Filtres des puces (relus dans l'adresse : ils s'appliquent au clic sur « Filtrer »)
 const ing = params.getAll('ing').filter((v) => v !== 'aucun');
 const cat = params.get('cat');
 const dureeMax = Number(params.get('duree'));          // « aucun » ou absent → NaN / 0 → pas de limite
 
-// 5. Affichage : le texte tapé ET les filtres doivent correspondre à la recette
-function afficher() {
-  // « courgettes » → « courgette », « œufs » → « oeuf » : on retire le pluriel des mots longs
-  const mots = normaliser(champ.value).split(' ').filter(Boolean)
-    .map((m) => (m.length > 3 ? m.replace(/[sx]$/, '') : m));
+// 5. Les recettes viennent de data.json : on crée les cartes, puis on filtre
+chargerRecettes()
+  .then(demarrer)
+  .catch(() => { compteur.textContent = MESSAGE_ERREUR; });
 
-  let trouvees = 0;
-  cartes.forEach((carte) => {
-    const { ing: ingCarte, cat: catCarte, duree } = carte.dataset;
-    const ok = mots.every((m) => textes.get(carte).includes(' ' + m))        // début de mot
-            && (!ing.length || ing.some((i) => ingCarte.split(' ').includes(i)))
-            && (!cat || cat === 'aucun' || cat === catCarte)
-            && (!dureeMax || Number(duree) <= dureeMax);
-    carte.hidden = !ok;
-    if (ok) trouvees++;
+function demarrer(recettes) {
+  const liste = document.getElementById('liste');
+
+  // Pour chaque recette : sa carte et deux textes comparables, calculés une seule fois
+  //  - ingredients : pour les puces (« oeuf » trouve « 2 œufs », « courgette » trouve « 500 g de courgettes »)
+  //  - texte       : nom + ingrédients, pour la barre de recherche
+  const lignes = recettes.map((r) => {
+    const ingredients = ' ' + normaliser(r.ingredients.join(' '));
+    return { recette: r, carte: creerCarte(r), ingredients, texte: ' ' + normaliser(r.titre) + ingredients };
   });
+  liste.append(...lignes.map((l) => l.carte));
 
-  compteur.textContent = trouvees
-    ? `${trouvees} recette${trouvees > 1 ? 's' : ''} trouvée${trouvees > 1 ? 's' : ''}`
-    : 'Aucune recette trouvée';
-  return trouvees;
+  // Le texte tapé ET les filtres doivent correspondre à la recette
+  function afficher() {
+    // « courgettes » → « courgette », « œufs » → « oeuf » : on retire le pluriel des mots longs
+    const mots = normaliser(champ.value).split(' ').filter(Boolean)
+      .map((m) => (m.length > 3 ? m.replace(/[sx]$/, '') : m));
+
+    let trouvees = 0;
+    lignes.forEach(({ recette: r, carte, texte, ingredients }) => {
+      const ok = mots.every((m) => texte.includes(' ' + m))                         // début de mot
+              && (!ing.length || ing.some((i) => ingredients.includes(' ' + i)))
+              && (!cat || cat === 'aucun' || cat === r.categorie)
+              && (!dureeMax || r.duree <= dureeMax);
+      carte.hidden = !ok;
+      if (ok) trouvees++;
+    });
+
+    compteur.textContent = trouvees
+      ? `${trouvees} recette${trouvees > 1 ? 's' : ''} trouvée${trouvees > 1 ? 's' : ''}`
+      : 'Aucune recette trouvée';
+    return trouvees;
+  }
+
+  // Au chargement (ou après « Filtrer » / Entrée) : zéro résultat → page dédiée
+  // (replace : le bouton Retour ne rebondit pas dessus)
+  if (afficher() === 0) location.replace('aucun-resultat.html');
+
+  // Pendant la frappe : la liste se met à jour en direct, sans quitter la page.
+  champ.addEventListener('input', afficher);
 }
-
-// Au chargement (ou après « Filtrer » / Entrée) : zéro résultat → page dédiée
-// (replace : le bouton Retour ne rebondit pas dessus)
-if (afficher() === 0) location.replace('aucun-resultat.html');
-
-// Pendant la frappe : la liste se met à jour en direct, sans quitter la page.
-// (Pas de redirection ici : on ne renvoie vers « aucun résultat » qu'au moment de valider.)
-champ.addEventListener('input', afficher);

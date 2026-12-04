@@ -26,7 +26,7 @@
   --brun: #8A5A3E;                /* logo, bordures de champ, focus */
   --terracotta: #A85A3D;          /* fond des boutons : texte crème à 4,86:1 (AA) */
   --terracotta-survol: #8F4A30;
-  --terracotta-clair: #E7A98F;    /* tag « sain » : texte brun à 6,54:1 (AA) */
+  --terracotta-clair: #E7A98F;    /* accent clair : touche de couleur des illustrations de plats */
   --peche: #F6DFC4;
   --sauge: #93A876;
   --sauge-clair: #E4E7C9;
@@ -196,6 +196,16 @@ li:nth-child(4n+3) .plat { --c1: var(--plat-moutarde); --c2: var(--plat-brique);
 li:nth-child(4n)   .plat { --c1: var(--plat-sable);    --c2: var(--plat-brique);      --c3: var(--plat-vert); }
 
 
+/* Photo d'un plat : remplit son cadre sans se déformer (le cadre garde sa couleur tant que la photo charge) */
+.photo {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+/* Cadres des photos : une seule case de la taille du cadre, sinon la photo garde son format d'origine et déborde */
+.carte__image, .slide__image, .recette__image { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+
+
 /* 6. BANDEAU D'INSPIRATION (accueil, mobile) : défilement tactile ---------- */
 .carrousel {
   display: flex;
@@ -209,15 +219,18 @@ li:nth-child(4n)   .plat { --c1: var(--plat-sable);    --c2: var(--plat-brique);
 .slide {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--espace-s);
-  block-size: 9.5rem;
+  overflow: hidden;                 /* les coins arrondis coupent la photo */
   border-radius: var(--rayon-carte);
   background: var(--sauge-clair);
   font: 700 var(--taille-s) var(--police-titre);
+}
+.slide__image {
+  display: grid;
+  place-items: center;
+  block-size: 7.5rem;
   --taille-plat: 5.5rem;
 }
+.slide__titre { padding: var(--espace-s) var(--espace-m); }
 
 
 /* 7. GRILLE DE CARTES : une colonne sur mobile ----------------------------- */
@@ -248,6 +261,7 @@ li:nth-child(4n)   .plat { --c1: var(--plat-sable);    --c2: var(--plat-brique);
   place-items: center;
   inline-size: 3.75rem;
   aspect-ratio: 1;
+  overflow: hidden;                 /* la photo suit les coins arrondis */
   border-radius: var(--rayon-image);
   background: var(--sauge-clair);
 }
@@ -271,15 +285,6 @@ li:nth-child(4n)   .plat { --c1: var(--plat-sable);    --c2: var(--plat-brique);
   gap: var(--espace-xs) .5rem;
   font-size: var(--taille-xs);
   color: var(--texte-doux);
-}
-
-.tag {
-  padding: .125rem .625rem;
-  border-radius: var(--rayon-pilule);
-  background: var(--terracotta-clair);
-  color: var(--texte);
-  font-size: var(--taille-xs);
-  font-weight: 600;
 }
 
 
@@ -373,11 +378,13 @@ li:nth-child(4n)   .plat { --c1: var(--plat-sable);    --c2: var(--plat-brique);
 
 /* 9. PAGE RECETTE ---------------------------------------------------------- */
 .recette { display: grid; gap: var(--espace-l); }
+.recette[hidden] { display: none; }   /* gabarit masqué tant que recette.js n'a pas rempli la page */
 
 .recette__image {
   display: grid;
   place-items: center;
   block-size: 11.875rem;
+  overflow: hidden;
   border-radius: var(--rayon-carte);
   background: var(--sauge-clair);
   --taille-plat: 9rem;
@@ -385,6 +392,7 @@ li:nth-child(4n)   .plat { --c1: var(--plat-sable);    --c2: var(--plat-brique);
 }
 
 .recette__infos { display: flex; flex-direction: column; gap: var(--espace-m); }
+.credit { font-size: var(--taille-xs); color: var(--texte-doux); }
 
 .infos {
   display: flex;
@@ -392,7 +400,7 @@ li:nth-child(4n)   .plat { --c1: var(--plat-sable);    --c2: var(--plat-brique);
   align-items: center;
   gap: var(--espace-s);
 }
-.infos li:not(.tag) {
+.infos li {
   display: flex;
   align-items: center;
   gap: .375rem;

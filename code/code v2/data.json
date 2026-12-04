@@ -1,0 +1,280 @@
+[
+  {
+    "id": "bowl-quinoa-croquant",
+    "titre": "Bowl de quinoa croquant",
+    "categorie": "plat",
+    "duree": 15,
+    "niveau": "Facile",
+    "image": "images/bowl-quinoa-croquant.jpg",
+    "credit": "",
+    "ingredients": [
+      "100 g de quinoa",
+      "1/2 concombre",
+      "4 radis",
+      "1 carotte",
+      "2 c. à soupe de graines de tournesol",
+      "1/2 citron",
+      "1 c. à soupe d'huile d'olive"
+    ],
+    "etapes": [
+      "Rincer le quinoa, puis le cuire 10 minutes dans deux fois son volume d'eau.",
+      "Pendant ce temps, couper le concombre et les radis en rondelles et râper la carotte.",
+      "Faire dorer les graines de tournesol 2 minutes dans une poêle sèche.",
+      "Égoutter le quinoa, le mélanger aux légumes et assaisonner avec l'huile, le citron et du sel.",
+      "Parsemer de graines de tournesol juste avant de servir pour garder le croquant."
+    ]
+  },
+  {
+    "id": "soupe-courgettes-basilic",
+    "titre": "Soupe de courgettes au basilic",
+    "categorie": "soupe",
+    "duree": 20,
+    "niveau": "Facile",
+    "image": "images/soupe-courgettes-basilic.jpg",
+    "credit": "",
+    "ingredients": [
+      "500 g de courgettes",
+      "1 oignon",
+      "1 litre de bouillon de légumes",
+      "1 poignée de basilic frais",
+      "Épices au choix"
+    ],
+    "etapes": [
+      "Éplucher et couper les courgettes et l'oignon.",
+      "Faire revenir l'oignon quelques minutes.",
+      "Ajouter les courgettes et le bouillon, laisser mijoter 15 min.",
+      "Ajouter le basilic, mixer et assaisonner selon le goût."
+    ]
+  },
+  {
+    "id": "wrap-avocat-poulet",
+    "titre": "Wrap avocat et poulet grillé",
+    "categorie": "plat",
+    "duree": 10,
+    "niveau": "Facile",
+    "image": "images/wrap-avocat-poulet.jpg",
+    "credit": "",
+    "ingredients": [
+      "1 tortilla complète",
+      "1 blanc de poulet grillé (100 g)",
+      "1/2 avocat",
+      "1 poignée de salade",
+      "2 c. à soupe de yaourt nature",
+      "1/2 citron"
+    ],
+    "etapes": [
+      "Écraser l'avocat à la fourchette avec le yaourt et le jus de citron.",
+      "Émincer le poulet grillé en fines lanières.",
+      "Étaler la crème d'avocat sur la tortilla en laissant un bord libre.",
+      "Garnir de salade et de poulet, puis rouler serré et couper en deux."
+    ]
+  },
+  {
+    "id": "curry-lentilles-corail",
+    "titre": "Curry de lentilles corail",
+    "categorie": "plat",
+    "duree": 30,
+    "niveau": "Moyen",
+    "image": "images/curry-lentilles-corail.jpg",
+    "credit": "",
+    "ingredients": [
+      "200 g de lentilles corail",
+      "1 oignon",
+      "1 gousse d'ail",
+      "2 tomates",
+      "20 cl de lait de coco",
+      "1 c. à soupe de curry",
+      "1 c. à soupe d'huile"
+    ],
+    "etapes": [
+      "Émincer l'oignon et l'ail, puis les faire revenir 3 minutes dans l'huile.",
+      "Ajouter le curry et mélanger 1 minute pour libérer les arômes.",
+      "Ajouter les lentilles rincées, les tomates coupées en dés et 40 cl d'eau.",
+      "Laisser mijoter 15 à 20 minutes jusqu'à ce que les lentilles soient tendres.",
+      "Verser le lait de coco, chauffer 5 minutes, saler et servir."
+    ]
+  },
+  {
+    "id": "salade-riz-complet-herbes",
+    "titre": "Salade de riz complet aux herbes",
+    "categorie": "salade",
+    "duree": 18,
+    "niveau": "Facile",
+    "image": "images/salade-riz-complet-herbes.jpg",
+    "credit": "",
+    "ingredients": [
+      "150 g de riz complet (cuisson rapide)",
+      "2 tomates",
+      "1/2 concombre",
+      "1 poignée d'herbes fraîches (persil, menthe)",
+      "1/2 citron",
+      "1 c. à soupe d'huile d'olive"
+    ],
+    "etapes": [
+      "Cuire le riz selon les indications du paquet, puis le rincer à l'eau froide.",
+      "Couper les tomates et le concombre en petits dés.",
+      "Ciseler finement les herbes fraîches.",
+      "Mélanger le riz, les légumes et les herbes, puis assaisonner avec le citron, l'huile et du sel."
+    ]
+  },
+  {
+    "id": "galettes-courgette",
+    "titre": "Galettes de courgette légères",
+    "categorie": "plat",
+    "duree": 22,
+    "niveau": "Moyen",
+    "image": "images/galettes-courgette.jpg",
+    "credit": "",
+    "ingredients": [
+      "2 courgettes",
+      "2 œufs",
+      "4 c. à soupe de farine complète",
+      "1 c. à soupe de ciboulette",
+      "1 c. à soupe d'huile"
+    ],
+    "etapes": [
+      "Râper les courgettes, saler et les presser dans un torchon pour retirer l'eau.",
+      "Mélanger les courgettes avec les œufs, la farine et la ciboulette.",
+      "Former des galettes avec 2 cuillères à soupe de pâte.",
+      "Les cuire 3 à 4 minutes par face dans une poêle huilée, jusqu'à ce qu'elles soient dorées."
+    ]
+  },
+  {
+    "id": "bowl-patate-douce-rotie",
+    "titre": "Bowl de patate douce rôtie",
+    "categorie": "plat",
+    "duree": 25,
+    "niveau": "Facile",
+    "image": "images/bowl-patate-douce-rotie.jpg",
+    "credit": "",
+    "ingredients": [
+      "2 patates douces",
+      "240 g de pois chiches cuits",
+      "2 poignées d'épinards",
+      "1 c. à soupe de tahini",
+      "1 c. à café de paprika",
+      "1 c. à soupe d'huile d'olive"
+    ],
+    "etapes": [
+      "Préchauffer le four à 200 °C.",
+      "Couper les patates douces en cubes et les mélanger aux pois chiches, à l'huile et au paprika.",
+      "Enfourner 20 minutes en remuant à mi-cuisson.",
+      "Diluer le tahini avec 2 cuillères à soupe d'eau pour faire la sauce.",
+      "Répartir les épinards dans les bols, ajouter les légumes rôtis et napper de sauce."
+    ]
+  },
+  {
+    "id": "poelee-legumes-saison",
+    "titre": "Poêlée de légumes de saison",
+    "categorie": "plat",
+    "duree": 16,
+    "niveau": "Facile",
+    "image": "images/poelee-legumes-saison.jpg",
+    "credit": "",
+    "ingredients": [
+      "1 courgette",
+      "1 poivron",
+      "2 carottes",
+      "1 petit brocoli",
+      "1 oignon",
+      "1 c. à soupe d'huile d'olive",
+      "Herbes de Provence"
+    ],
+    "etapes": [
+      "Couper tous les légumes en morceaux de taille similaire.",
+      "Faire chauffer l'huile et y faire revenir l'oignon et les carottes 5 minutes.",
+      "Ajouter le brocoli, le poivron et la courgette, puis cuire 8 minutes en remuant.",
+      "Assaisonner avec les herbes de Provence, du sel et du poivre."
+    ]
+  },
+  {
+    "id": "omelette-aux-herbes",
+    "titre": "Omelette aux herbes",
+    "categorie": "plat",
+    "duree": 10,
+    "niveau": "Facile",
+    "image": "images/omelette-aux-herbes.jpg",
+    "credit": "",
+    "ingredients": [
+      "3 œufs",
+      "1 c. à soupe de ciboulette",
+      "1 c. à soupe de persil",
+      "1 c. à café d'huile d'olive",
+      "Sel et poivre"
+    ],
+    "etapes": [
+      "Battre les œufs avec les herbes ciselées, du sel et du poivre.",
+      "Faire chauffer l'huile dans une poêle antiadhésive à feu moyen.",
+      "Verser les œufs et remuer doucement 1 minute, puis laisser prendre 1 minute.",
+      "Replier l'omelette en deux et servir aussitôt."
+    ]
+  },
+  {
+    "id": "veloute-potimarron",
+    "titre": "Velouté de potimarron",
+    "categorie": "soupe",
+    "duree": 30,
+    "niveau": "Facile",
+    "image": "images/veloute-potimarron.jpg",
+    "credit": "",
+    "ingredients": [
+      "800 g de potimarron",
+      "1 oignon",
+      "1 gousse d'ail",
+      "75 cl de bouillon de légumes",
+      "1 c. à soupe d'huile d'olive",
+      "1 pincée de noix de muscade"
+    ],
+    "etapes": [
+      "Laver le potimarron (la peau se mange) et le couper en cubes.",
+      "Faire revenir l'oignon et l'ail émincés 3 minutes dans l'huile.",
+      "Ajouter le potimarron et le bouillon, puis cuire 20 minutes à couvert.",
+      "Mixer, ajouter la muscade, du sel et du poivre, puis servir bien chaud."
+    ]
+  },
+  {
+    "id": "porridge-myrtilles",
+    "titre": "Porridge aux myrtilles",
+    "categorie": "dessert",
+    "duree": 10,
+    "niveau": "Facile",
+    "image": "images/porridge-myrtilles.jpg",
+    "credit": "",
+    "ingredients": [
+      "50 g de flocons d'avoine",
+      "25 cl de lait ou de boisson végétale",
+      "100 g de myrtilles",
+      "1 c. à café de miel",
+      "1 pincée de cannelle"
+    ],
+    "etapes": [
+      "Verser les flocons d'avoine et le lait dans une casserole.",
+      "Chauffer à feu doux 5 minutes en remuant jusqu'à ce que le mélange épaississe.",
+      "Verser dans un bol, ajouter le miel et la cannelle.",
+      "Garnir de myrtilles et servir tiède."
+    ]
+  },
+  {
+    "id": "salade-fruits-frais",
+    "titre": "Salade de fruits frais",
+    "categorie": "dessert",
+    "duree": 10,
+    "niveau": "Facile",
+    "image": "images/salade-fruits-frais.jpg",
+    "credit": "",
+    "ingredients": [
+      "2 pommes",
+      "2 oranges",
+      "1 banane",
+      "100 g de fraises",
+      "1/2 citron",
+      "Quelques feuilles de menthe"
+    ],
+    "etapes": [
+      "Laver les fruits, éplucher les oranges et la banane.",
+      "Couper tous les fruits en petits morceaux.",
+      "Arroser de jus de citron pour éviter que les pommes et la banane noircissent.",
+      "Mélanger, parsemer de menthe ciselée et servir frais."
+    ]
+  }
+]
